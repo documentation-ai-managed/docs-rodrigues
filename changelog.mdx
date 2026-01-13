@@ -1,0 +1,115 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Rodrigues.
+---
+
+## Recent Releases
+
+Stay informed about the latest enhancements, bug fixes, and improvements in Rodrigues. You receive automatic updates through your package manager, but review these notes before upgrading.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration support for shared documents
+- Introduced webhook endpoints for custom integrations at `https://api.example.com/v1/webhooks`
+
+## Improvements
+
+- Enhanced dashboard performance with lazy loading
+- Optimized API response times by `>30%`
+
+## Bug Fixes
+
+- Fixed authentication token refresh issues
+- Resolved file upload errors in large payloads
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Dashboard analytics with export to CSV
+- Support for custom themes via CSS variables
+
+## Bug Fixes
+
+- Corrected search indexing delays
+- Patched potential XSS vulnerabilities in user inputs
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Updated API base URL to `https://api.example.com/v1`
+- Removed deprecated `legacy` authentication method
+
+## New Features
+
+- Core document management API
+- User authentication with JWT tokens
+- Initial dashboard interface at `https://dashboard.example.com`
+
+</Update>
+
+## Upcoming Changes
+
+Preview what's coming next to Rodrigues. Provide feedback on GitHub.
+
+<Columns cols={2}>
+  <Card title="v1.3.0 (November 2024)" icon="zap" href="https://github.com/org/rodrigues/issues">
+    AI-powered document summarization and advanced search.
+  </Card>
+  <Card title="v2.0.0 (Q1 2025)" icon="rocket" href="https://github.com/org/rodrigues/milestones">
+    Multi-tenant support and enterprise features.
+  </Card>
+</Columns>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Rodrigues to the latest version. Always back up your configuration first.
+
+<Callout kind="alert">
+  Test upgrades in a staging environment before production deployment.
+</Callout>
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Run the version check command for your package manager.
+  </Step>
+  <Step title="Update Package" icon="download">
+    Install the latest version.
+  </Step>
+  <Step title="Review Changes" icon="book-open">
+    Read the changelog above and update your configuration if needed.
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Restart your application to apply changes.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="npm,yarn,pnpm">
+  ```bash
+  npm outdated rodrigues
+  npm install rodrigues@latest
+  ```
+  ```bash
+  yarn outdated rodrigues
+  yarn upgrade rodrigues@latest
+  ```
+  ```bash
+  pnpm outdated rodrigues
+  pnpm update rodrigues@latest
+  ```
+</CodeGroup>
+
+## Stay Updated
+
+<Callout kind="tip">
+  Watch the [GitHub repository](https://github.com/org/rodrigues) for release notifications. Join our Discord for early access to betas.
+</Callout>
+
+For a full version history, check the [releases page](https://github.com/org/rodrigues/releases). You contribute by reporting issues or submitting pull requests.

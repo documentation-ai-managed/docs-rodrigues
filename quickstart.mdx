@@ -1,0 +1,147 @@
+---
+title: Getting Started with Rodrigues
+description: Set up your account and create your first documentation space in minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+
+Before starting, ensure you have:
+- A modern web browser like Chrome or Firefox
+- An email address for account verification
+- Access to Google account (optional, for SSO)
+
+No software installation required—everything runs in your browser.
+
+</Callout>
+
+## Sign Up for an Account
+
+Create your Rodrigues account in under a minute. Choose your preferred method below.
+
+<Tabs>
+  <Tab title="Email" icon="mail">
+
+    <Steps>
+      <Step title="Visit Signup Page" icon="external-link">
+        Go to `https://app.rodrigues.com/signup`.
+      </Step>
+      <Step title="Enter Details">
+        Provide your email, create a strong password, and complete the CAPTCHA.
+      </Step>
+      <Step title="Verify Email">
+        Check your inbox for a verification link and click it to activate your account.
+      </Step>
+    </Steps>
+
+  </Tab>
+  <Tab title="Google SSO" icon="apple">
+
+    <Steps>
+      <Step title="Visit Signup Page" icon="external-link">
+        Navigate to `https://app.rodrigues.com/signup`.
+      </Step>
+      <Step title="Select Google">
+        Click the "Continue with Google" button.
+      </Step>
+      <Step title="Authorize">
+        Grant Rodrigues permission to access your Google profile.
+      </Step>
+    </Steps>
+
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  After signup, you'll land on the dashboard. Bookmark `https://app.rodrigues.com` for quick access.
+</Callout>
+
+## Create Your First Documentation Space
+
+Documentation spaces organize your project's docs. Follow these steps to make one.
+
+<Steps>
+  <Step title="Access Spaces" icon="folder">
+    From the dashboard, click **New Space** in the top-right corner.
+  </Step>
+  <Step title="Name Your Space">
+    Enter a name like "My Project Docs" and select a brand color (e.g., `#3B82F6`).
+  </Step>
+  <Step title="Configure Basics">
+    Add a description: "Welcome to My Project Docs." Set visibility to public or private.
+  </Step>
+  <Step title="Save and Enter">
+    Click **Create Space**. You'll enter the space overview.
+  </Step>
+</Steps>
+
+## Add and Edit Your First Document
+
+Now, create a document using MDX for rich formatting.
+
+<Steps>
+  <Step title="New Document" icon="plus">
+    In your space, click **New Page** > **Blank MDX Page**.
+  </Step>
+  <Step title="Edit Content">
+    Replace the default content with your own. Use markdown and components.
+  </Step>
+  <Step title="Preview and Publish">
+    Toggle preview mode, then click **Publish** to make it live.
+  </Step>
+</Steps>
+
+Here's a realistic first document example:
+
+<CodeGroup tabs="MDX Example">
+  ```mdx
+  ---
+  title: Welcome
+  description: First page of my docs.
+  ---
+
+  ## Hello World
+
+  This is your first MDX page in Rodrigues!
+  ```
+</CodeGroup>
+
+## Basic Interface Navigation
+
+Familiarize yourself with key areas using this overview.
+
+<Columns cols={2}>
+  <Card title="Dashboard" icon="layout" href="https://app.rodrigues.com/dashboard">
+    Central hub showing your spaces and recent activity.
+  </Card>
+  <Card title="Spaces List" icon="folders" href="#">
+    View, edit, or delete your documentation spaces.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="#">
+    Compose MDX pages with live preview.
+  </Card>
+  <Card title="Settings" icon="settings" href="#">
+    Manage account, billing, and integrations.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Callout kind="success">
+
+Congratulations! You've set up Rodrigues. Explore these resources:
+
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and SSO.
+  </Card>
+  <Card title="Advanced MDX" icon="code" href="/configuration">
+    Master components and custom themes.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with new features.
+  </Card>
+</Columns>

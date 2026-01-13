@@ -1,0 +1,179 @@
+---
+title: Integrations and Extensions
+description: Connect Rodrigues with third-party tools and services to enhance your documentation workflow.
+---
+
+## Overview
+
+Enhance your Rodrigues documentation workflow by integrating with popular third-party tools. You can set up webhooks for real-time notifications, connect apps like Slack and GitHub for seamless collaboration, and build custom extensions for unique needs. These integrations help automate updates, sync content, and extend functionality without leaving your dashboard.
+
+<Callout kind="tip">
+  Start with webhooks for simple event-driven integrations, then explore app-specific connections.
+</Callout>
+
+## Supported Integrations
+
+Rodrigues supports a growing list of integrations out of the box. Use the cards below to explore key options.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Send documentation update notifications to your Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync docs with repositories for version-controlled content.
+  </Card>
+  <Card title="Discord" icon="message-square" href="https://discord.com" target="_blank">
+    Post updates and alerts to Discord servers.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Connect to 5000+ apps via no-code automations.
+  </Card>
+  <Card title="Webhooks" icon="network" href="#setting-up-webhooks">
+    Receive real-time events from Rodrigues API.
+  </Card>
+  <Card title="Custom" icon="code" href="#custom-extensions">
+    Build tailored extensions using our SDK.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks allow Rodrigues to notify external services about events like document updates or publishes. Follow these steps to configure one.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to your Rodrigues dashboard > Settings > Integrations > Webhooks.
+    
+    Click "New Webhook" and enter your endpoint URL, such as `https://your-webhook-url.com/rodrigues`.
+  </Step>
+  <Step title="Select Events" icon="list">
+    Choose events to subscribe to:
+    
+    - `doc.updated`
+    - `doc.published`
+    - `space.member_added`
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload, then save. Verify receipt at your endpoint.
+  </Step>
+</Steps>
+
+Here is an example webhook payload:
+
+```json
+{
+  "event": "doc.updated",
+  "space_id": "spc_1234567890abcdef",
+  "doc_id": "doc_abcdef1234567890",
+  "timestamp": 1699123456,
+  "data": {
+    "title": "Updated Documentation",
+    "url": "https://docs.rodrigues.com/doc/abcdef1234567890"
+  }
+}
+```
+
+<Callout kind="info">
+  Secure your webhook endpoint with `YOUR_API_KEY` in the `Authorization` header.
+</Callout>
+
+## Third-Party App Connections
+
+Connect Rodrigues directly to popular apps using OAuth or API keys. Use the tabs below for platform-specific setup.
+
+<Tabs>
+  <Tab title="Slack" icon="message-circle">
+    1. Go to Slack App Directory and search for Rodrigues.
+    2. Install the app to your workspace.
+    3. In Rodrigues dashboard, authorize the connection.
+    
+    Example notification payload:
+    
+    ````json
+    {
+      "text": "New doc published: *Getting Started*",
+      "blocks": [
+        {
+          "type": "section",
+          "text": { "type": "mrkdwn", "text": "Check it out: <https://docs.rodrigues.com/getting-started|View Doc>" }
+        }
+      ]
+    }
+    ````
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    1. Create a GitHub App or use a Personal Access Token.
+    2. In Rodrigues > Integrations > GitHub, paste your token.
+    3. Sync repositories to auto-publish docs.
+    
+    <CodeGroup tabs="Node.js,Python">
+    ````javascript
+    const { Octokit } = require('@octokit/rest');
+    const octokit = new Octokit({ auth: `YOUR_GITHUB_TOKEN` });
+    
+    await octokit.repos.createCommitStatus({
+      owner: 'your-org',
+      repo: 'docs-repo',
+      sha: 'commit-sha',
+      state: 'success',
+      target_url: 'https://docs.rodrigues.com'
+    });
+    ````
+    ````python
+    from github import Github
+    g = Github("YOUR_GITHUB_TOKEN")
+    
+    repo = g.get_repo("your-org/docs-repo")
+    repo.create_status(sha="commit-sha", state="success",
+                       target_url="https://docs.rodrigues.com")
+    ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Custom Extensions
+
+For advanced needs, build custom extensions using Rodrigues SDK.
+
+<Expandable title="Extension Development Guide" default-open="false">
+  Install the SDK:
+  
+  <CodeGroup tabs="npm,yarn">
+  ````bash
+  npm install @rodrigues/sdk
+  ````
+  ````bash
+  yarn add @rodrigues/sdk
+  ````
+  </CodeGroup>
+  
+  Create a basic extension:
+  
+  ````javascript
+  import { RodriguesSDK } from '@rodrigues/sdk';
+  
+  const sdk = new RodriguesSDK({ apiKey: 'YOUR_API_KEY' });
+  
+  sdk.on('doc.updated', async (event) => {
+    console.log('Doc updated:', event.doc_id);
+    // Custom logic here
+  });
+  
+  sdk.connect();
+  ````
+  
+  Deploy as a serverless function or run locally.
+</Expandable>
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant R as Rodrigues
+  participant W as Webhook Endpoint
+  U->>R: Update Doc
+  R->>W: POST Event Payload
+  W->>W: Process Event
+  Note over W: Trigger Slack/GitHub
+```
+
+These integrations streamline your workflow. Explore the dashboard to enable them today.
